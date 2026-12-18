@@ -1,0 +1,12 @@
+import test from "node:test"; import assert from "node:assert";
+import {DIMS,assess,demo,demoText,PORT} from "../src/core.ts";
+import {grafico} from "../src/grafico.ts";
+test("port",()=>assert.equal(PORT,20650));
+test("demo score",()=>assert.equal(demo().score,60.0));
+test("demo band",()=>assert.equal(demo().band,"mid"));
+test("clamps values",()=>{const v:any={};DIMS.forEach(d=>v[d.key]=99);assert.ok(assess(v).score<=100);});
+test("risk inversion",()=>{const v:any={};DIMS.forEach(d=>v[d.key]=d.risk?5:5);const hi=assess(v).score;DIMS.forEach(d=>v[d.key]=d.risk?0:5);assert.ok(assess(v).score>hi);});
+test("drivers and recommendations",()=>{const r=demo();assert.equal(r.drivers.length,3);assert.equal(r.recommendations.length,3);});
+test("demo text honest",()=>assert.match(demoText(),/fictional/));
+test("grafico deterministic",()=>assert.equal(grafico(),grafico()));
+test("grafico has palette",()=>assert.ok(grafico().includes("#34d399")));
