@@ -1,0 +1,11 @@
+{
+  "scenario": "Democracy and AI Notebook — fictional demo (2026-12-18)",
+  "values": {
+    "official_info": 4,
+    "ad_transparency": 3,
+    "media_plurality": 4,
+    "election_admin": 4,
+    "platform_accountability": 2,
+    "synthetic_campaigns": 4
+  }
+}
